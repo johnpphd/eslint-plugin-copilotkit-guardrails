@@ -80,18 +80,32 @@ All rules are `error` in the recommended config except where noted.
 | [`built-in-agent-import`](./docs/rules/built-in-agent-import.md)               | `BuiltInAgent` must come from `@copilotkit/runtime/v2`.             | ✓        |
 | [`define-tool-shape`](./docs/rules/define-tool-shape.md)                       | `defineTool` uses `parameters: z.object({...})`, not `inputSchema`. | —        |
 | [`no-a2ui-with-service-adapter`](./docs/rules/no-a2ui-with-service-adapter.md) | Reject `a2ui` paired with a service adapter (shape A only).         | —        |
-| [`route-nodejs-runtime`](./docs/rules/route-nodejs-runtime.md)                 | `app/api/copilotkit/route.*` must export `runtime = "nodejs"`.      | ✓        |
+| [`route-nodejs-runtime`](./docs/rules/route-nodejs-runtime.md)                 | CopilotKit route must export `runtime = "nodejs"`.                  | ✓        |
+| [`copilotkit-route-catchall`](./docs/rules/copilotkit-route-catchall.md)       | Route must live at `[[...route]]/route.ts` (catch-all) for v2.      | —        |
 | [`no-caps-stacking-in-prompt`](./docs/rules/no-caps-stacking-in-prompt.md)     | Warn when system prompts pile on caps-stacking tokens.              | — (warn) |
 
-## Roadmap (v0.2+)
+## Changelog
 
-The doctrine that motivates this plugin lists 18 failure modes; v0.1 ships the load-bearing 6. Likely v0.2 additions:
+### v0.2.0
+
+- Added `copilotkit-route-catchall`: requires the v2 route handler at `app/api/copilotkit/[[...route]]/route.ts`. Catches the flat-route silent-404 incident.
+- Updated `route-nodejs-runtime` to match both flat and catch-all route paths.
+
+### v0.1.0
+
+- Initial release with 6 rules.
+
+## Roadmap (v0.3+)
+
+The doctrine that motivates this plugin lists 18 failure modes; v0.1–0.2 ship 7 of them. Likely additions:
 
 - Catalog API hygiene (`createCatalog` arg shape, `props:` schema key)
 - A2UI provider wiring (`<CopilotKitProvider a2ui={{ catalog }}>` vs nonexistent `<A2UIProvider>`)
 - v1/v2 hook mixing (`useCopilotAction` v1 alongside `useFrontendTool` v2)
 - Terminal frontend tool missing `followUp: false`
 - Stylesheet path (`@copilotkit/react-core/v2/styles.css`)
+- Reject `copilotRuntimeNextJSAppRouterEndpoint` in shape A
+- Require both `POST` and `GET` exports from the v2 route handler
 - Shape B/C/D rule sets
 
 File issues for any failure modes that bite you in production scaffolds — they're prime candidates for new rules.

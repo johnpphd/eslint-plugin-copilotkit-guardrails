@@ -10,7 +10,13 @@ import { createRule } from "../util/createRule.js";
  * If you host the runtime at a different path, configure the `paths`
  * option (post-v0.1).
  */
-const ROUTE_PATH = /(^|\/)app\/api\/copilotkit\/route\.(ts|tsx|js|jsx)$/;
+// Matches either the canonical v2 catch-all
+//   app/api/copilotkit/[[...route]]/route.{ts,tsx,js,jsx}
+// or the legacy flat path (still flagged here for the missing runtime export;
+// the dedicated copilotkit-route-catchall rule warns about using the flat
+// shape at all in shape A).
+const ROUTE_PATH =
+  /(^|\/)app\/api\/copilotkit\/(\[\[\.\.\.[^\]]+\]\]\/)?route\.(ts|tsx|js|jsx)$/;
 
 function findRuntimeExport(
   program: TSESTree.Program
