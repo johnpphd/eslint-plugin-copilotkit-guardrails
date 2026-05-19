@@ -21,7 +21,7 @@ Each rule below catches one of those failure modes at lint time.
 pnpm add -D eslint-plugin-copilotkit-guardrails
 ```
 
-Peer deps: `eslint ^9.0.0`. Optional: `@typescript-eslint/parser ^8.0.0` if you want to lint TypeScript.
+Peer deps: `eslint ^9.0.0 || ^10.0.0`. Optional: `@typescript-eslint/parser ^8.0.0` if you want to lint TypeScript.
 
 ## Configure
 
@@ -85,6 +85,10 @@ All rules are `error` in the recommended config except where noted.
 | [`no-caps-stacking-in-prompt`](./docs/rules/no-caps-stacking-in-prompt.md)     | Warn when system prompts pile on caps-stacking tokens.              | — (warn) |
 
 ## Changelog
+
+### v0.2.1
+
+- Widen ESLint peer dependency to `^9.0.0 || ^10.0.0` (was `^9.0.0` only). Plugin works against both majors; the v9-only constraint was unnecessarily narrow.
 
 ### v0.2.0
 

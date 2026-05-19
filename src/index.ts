@@ -21,7 +21,7 @@ const rules = {
 const plugin = {
   meta: {
     name: "eslint-plugin-copilotkit-guardrails",
-    version: "0.2.0",
+    version: "0.2.1",
   },
   rules,
   configs: {} as Record<string, TSESLint.FlatConfig.Config>,

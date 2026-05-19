@@ -1,6 +1,6 @@
 {
   "name": "eslint-plugin-copilotkit-guardrails",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "packageManager": "pnpm@10.33.0",
   "description": "ESLint rules enforcing CopilotKit runtime shape correctness. Catches dual-named import traps, wrong tool factories, A2UI+serviceAdapter mismatches, missing nodejs runtime declarations, and caps-stacking in system prompts.",
   "type": "module",
@@ -47,7 +47,7 @@
     "docs"
   ],
   "peerDependencies": {
-    "eslint": "^9.0.0",
+    "eslint": "^9.0.0 || ^10.0.0",
     "@typescript-eslint/parser": "^8.0.0"
   },
   "peerDependenciesMeta": {
